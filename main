@@ -1,0 +1,19 @@
+problema = input("Insira os problemas a serem resolvidos, separados por vírgula (não utilize espaços): ")
+resultado = []
+temporario = ""
+problema = problema + ","
+for i in problema:
+    if i != ',':
+        temporario = temporario + i
+    elif i == ',':
+        resultado.append(temporario)
+        temporario = ""
+
+for i in range(0, len(resultado)):
+    if len(resultado[i]) != 3:
+        print(f"\n {resultado[i]}: Este problema não tem 3 pessoas!")
+        continue
+    if resultado[i].count("1") > 1:
+            print(f"\n {resultado[i]}: Problema Resolvido")
+    else:
+            print(f"\n {resultado[i]}: Problema NÃO Resolvido")
